@@ -1,23 +1,50 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect, useState } from "react";
+import Nav from "./components/Nav";
+import Search from "./components/Search";
+import axios from "axios";
 
 function App() {
+  const [search, setSearch] = useState("Hobbit");
+  const [movies, setMovies] = useState([]);
+  const [submitedSearch, setSubmitedSearch] = useState("Hobbit");
+
+  async function movieData() {
+    const responce = await axios.get(
+      `https://www.omdbapi.com/?i=tt3896198&apikey=7baafd5b&s=${search}`,
+    );
+    setMovies(responce.data.Search);
+    console.log(movies);
+  }
+
+  useEffect(() => {
+    movieData()
+  },[])
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Nav
+        search={search}
+        setSearch={setSearch}
+        movieData={movieData}
+        setSubmitedSearch={setSubmitedSearch}
+        submitedSearch={submitedSearch}
+      />
+      <Router>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Search
+                search={search}
+                movies={movies}
+                setMovies={setMovies}
+                submitedSearch={submitedSearch}
+              />
+            }
+          />
+        </Routes>
+      </Router>
     </div>
   );
 }
