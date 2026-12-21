@@ -1,17 +1,20 @@
-const Nav = ({ search, setSearch, movieData, setSubmitedSearch }) => {
+import { Link } from 'react-router-dom';
+import movieLogo from '../assets/movieLogo.png'
+
+const Nav = ({ search, setSearch, setSubmitedSearch, movieData }) => {
 
   function movieSearch(event) {
-    event.preventDefault();
-    movieData()
+    event.preventDefault()
     setSubmitedSearch(search)
+    movieData()
   }
 
   return (
     <nav className="nav">
+      <Link to="/">
       <div className="logo">
         <img
-          src="./assets/movie-logo.png"
-          alt=""
+          src={movieLogo}
           className="logo__img"
           width="50px"
         />
@@ -19,6 +22,7 @@ const Nav = ({ search, setSearch, movieData, setSubmitedSearch }) => {
           <span>Movie</span> Search
         </div>
       </div>
+      </Link>
       <form className="search-form" id="searchForm" onSubmit={movieSearch}>
         <div className="search-form__group">
           <input
