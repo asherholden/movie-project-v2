@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import Nav from "./components/Nav";
 import Search from "./components/Search";
 import axios from "axios";
-import MovieCard from "./components/MovieCard";
 import MovieDetails from "./pages/MovieDetails";
 import Footer from "./components/Footer";
 

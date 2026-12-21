@@ -17,6 +17,7 @@ const Nav = ({ search, setSearch, setSubmitedSearch, movieData }) => {
           src={movieLogo}
           className="logo__img"
           width="50px"
+          alt="Logo"
         />
         <div className="logo__title">
           <span>Movie</span> Search
