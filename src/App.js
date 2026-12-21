@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Nav from "./components/Nav";
 import Search from "./components/Search";
 import axios from "axios";
@@ -12,18 +12,20 @@ function App() {
   const [submitedSearch, setSubmitedSearch] = useState("Hobbit");
   const [loading, setLoading] = useState(false);
 
-  async function movieData() {
-    setLoading(true);
-    const responce = await axios.get(
-      `https://www.omdbapi.com/?i=tt3896198&apikey=7baafd5b&s=${search}`,
-    );
-    setMovies(responce.data.Search ?? []);
-    setLoading(false);
-  }
+  const movieData = useCallback(async () => {
+  setLoading(true);
 
-  useEffect(() => {
-    movieData();
-  }, []);
+  const responce = await axios.get(
+    `https://www.omdbapi.com/?apikey=7baafd5b&s=${submitedSearch}`
+  );
+
+  setMovies(responce.data.Search ?? []);
+  setLoading(false);
+}, [submitedSearch]);
+
+useEffect(() => {
+  movieData();
+}, [movieData]);
 
   return (
     <div>

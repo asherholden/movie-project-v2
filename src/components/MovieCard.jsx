@@ -18,6 +18,7 @@ const MovieCard = ({ movie }) => {
         <img className="movie-card__img" 
         src={movie.Poster} 
         onError={() => setImageError(true)}
+        alt="movie poster"
         />
       )}
       <h2 className="movie-card__title">{movie.Title}</h2>
